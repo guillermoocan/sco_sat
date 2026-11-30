@@ -178,10 +178,10 @@ int main(void)
         sco.q_quest.q[1],
         sco.q_quest.q[2],
         sco.q_quest.q[3],
-        sco.q_triad.q[0],
-        sco.q_triad.q[1],
-        sco.q_triad.q[2],
-        sco.q_triad.q[3],
+        sco.q_est.q[0],
+        sco.q_est.q[1],
+        sco.q_est.q[2],
+        sco.q_est.q[3],
         sco.rate.d[0],
         sco.rate.d[1],
         sco.rate.d[2],
@@ -189,7 +189,7 @@ int main(void)
         sco.w_est.d[1],
         sco.w_est.d[2]);
 
-        usleep(100000);
+        usleep(10000);
     }
 
     MPU6050_Close(&imu);
