@@ -84,8 +84,8 @@ SCO_Flag SCO_Init(SCO *sco)
     // sco->Qb = 1.0e-4f;
     // sco->Rg = 1.0e-3f;
 
-    sco->set.obs[0].w = 0.5f;
-	sco->set.obs[1].w = 0.5f;
+    sco->set.obs[0].w = 0.1f;
+	sco->set.obs[1].w = 0.9f;
 
 	sco->set.obs[0].R = 5e-6f;
 	sco->set.obs[1].R = 1e-5f;
@@ -95,7 +95,7 @@ SCO_Flag SCO_Init(SCO *sco)
     sco->Rg = 1.0e-3f;
 
 
-    sco->enable= SCO_ENABLE_QUEST  | SCO_ENABLE_SMEKF ; //| SCO_ENABLE_TRIAD 
+    sco->enable= SCO_ENABLE_QUEST | SCO_ENABLE_TRIAD  | SCO_ENABLE_SMEKF ;
 
     return SCO_ERROR_NONE;
 
@@ -167,11 +167,11 @@ SCO_Flag SCO_Task_Initialization(SCO * sco,float * obs_0_r,float * obs_0_b,float
 
 	Vector_Copy(&sco->rate,&sco->w_est);
 
-	if (SCO_QUEST(sco))
-		return SCO_ERROR_QUEST;
+	if (SCO_TRIAD(sco))
+		return SCO_ERROR_TRIAD;
 
-	Quaternion_Copy(&sco->q_quest,&sco->q_est);
-	Quaternion_Copy(&sco->q_quest,&sco->q_triad);
+	Quaternion_Copy(&sco->q_triad,&sco->q_est);
+	Quaternion_Copy(&sco->q_triad,&sco->q_quest);
 
 	return SCO_ERROR_NONE;
 
