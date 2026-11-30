@@ -239,7 +239,7 @@ int main(void)
 
         printf("|B|: %7.3f\n", mag.field_mag);
 
-        usleep(10000000);
+        usleep(10000);
     }
 
     MPU6050_Close(&imu);
