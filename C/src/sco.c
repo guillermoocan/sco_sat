@@ -84,8 +84,8 @@ SCO_Flag SCO_Init(SCO *sco)
     // sco->Qb = 1.0e-4f;
     // sco->Rg = 1.0e-3f;
 
-    sco->set.obs[0].w = 0.9f;
-	sco->set.obs[1].w = 0.1f;
+    sco->set.obs[0].w = 0.5f;
+	sco->set.obs[1].w = 0.5f;
 
 	sco->set.obs[0].R = 5e-6f;
 	sco->set.obs[1].R = 1e-5f;
