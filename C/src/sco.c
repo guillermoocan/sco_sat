@@ -87,8 +87,8 @@ SCO_Flag SCO_Init(SCO *sco)
     sco->set.obs[0].w = 0.5f;
 	sco->set.obs[1].w = 0.5f;
 
-	sco->set.obs[0].R = 5e-3f;
-	sco->set.obs[1].R = 1e-2f;
+	sco->set.obs[0].R = 5e-6f;
+	sco->set.obs[1].R = 1e-5f;
 
     sco->Qw = 1.0e-4f;
     sco->Qb = 1.0e-4f;
@@ -121,6 +121,12 @@ SCO_Flag SCO_Task_Estimation(SCO * sco, float * obs_0_r,float * obs_0_b,float * 
 	Vector_Scale(&sco->rate, DEG2RAD, &sco->rate);
     Vector_Adjustment(&sco->rate);
 
+    if(sco->enable & SCO_ENABLE_SMEKF){
+
+		if(SCO_SMEKF(sco,dt))
+			return SCO_ERROR_SMEKF;
+	}
+
 	if(sco->enable & SCO_ENABLE_TRIAD){
 
 		if(SCO_TRIAD(sco))
@@ -131,12 +137,6 @@ SCO_Flag SCO_Task_Estimation(SCO * sco, float * obs_0_r,float * obs_0_b,float * 
 
 		if(SCO_QUEST(sco))
 			return SCO_ERROR_QUEST;
-	}
-
-	if(sco->enable & SCO_ENABLE_SMEKF){
-
-		if(SCO_SMEKF(sco,dt))
-			return SCO_ERROR_SMEKF;
 	}
 
 	return SCO_ERROR_NONE;
