@@ -156,22 +156,22 @@ int main(void)
         
         SCO_Task_Estimation(&sco, obs_0_r, imu.accel, obs_1_r, mag.field, imu.gyro, dt);
 
-        // printf("ACC: %7.3f %7.3f %7.3f | ",
-        //     imu.accel[0],
-        //     imu.accel[1],
-        //     imu.accel[2]);
+        printf("ACC: %7.3f %7.3f %7.3f | ",
+            imu.accel[0],
+            imu.accel[1],
+            imu.accel[2]);
 
-        // printf("GYRO: %7.3f %7.3f %7.3f | ",
-        //     imu.gyro[0],
-        //     imu.gyro[1],
-        //     imu.gyro[2]);
+        printf("GYRO: %7.3f %7.3f %7.3f | ",
+            imu.gyro[0],
+            imu.gyro[1],
+            imu.gyro[2]);
 
-        // printf("MAG: %7.3f %7.3f %7.3f | ",
-        //     mag.field[0],
-        //     mag.field[1],
-        //     mag.field[2]);
+        printf("MAG: %7.3f %7.3f %7.3f | ",
+            mag.field[0],
+            mag.field[1],
+            mag.field[2]);
 
-        // printf("|B|: %7.3f\n", mag.field_mag);
+        printf("|B|: %7.3f\n", mag.field_mag);
 
         printf("%.6f %.6f %.6f %.6f %.6f %.6f %.6f %.6f %.6f %.6f %.6f %.6f %.6f %.6f\n",
         sco.q_est.q[0],
@@ -189,7 +189,7 @@ int main(void)
         sco.w_est.d[1],
         sco.w_est.d[2]);
 
-        usleep(10000);
+        usleep(400000);
     }
 
     MPU6050_Close(&imu);
