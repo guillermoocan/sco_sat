@@ -589,24 +589,15 @@ SCO_Flag SCO_QUEST(SCO *sco)
 
     for(unsigned int i = 0; i < sco->set.n; i++)
     {
-        // //Construimos la matriz B
-        // Matrix_Outer_Product(&sco->set.obs[i].r, &sco->set.obs[i].b, &OP);
-        // Matrix_Scale(&OP, sco->set.obs[i].w, &OP);
-        // Matrix_Add(&B, &OP, &B);
-
-        // //Construimos el vector z
-        // Vector_Cross(&sco->set.obs[i].r, &sco->set.obs[i].b, &cross);
-        // Vector_Scale(&cross, sco->set.obs[i].w, &cross);
-        // Vector_Add(&z, &cross, &z);
-
-        Matrix_Outer_Product(&sco->set.obs[i].b, &sco->set.obs[i].r, &OP);
+        //Construimos la matriz B
+        Matrix_Outer_Product(&sco->set.obs[i].r, &sco->set.obs[i].b, &OP);
         Matrix_Scale(&OP, sco->set.obs[i].w, &OP);
         Matrix_Add(&B, &OP, &B);
 
-        Vector_Cross(&sco->set.obs[i].b, &sco->set.obs[i].r, &cross);
+        //Construimos el vector z
+        Vector_Cross(&sco->set.obs[i].r, &sco->set.obs[i].b, &cross);
         Vector_Scale(&cross, sco->set.obs[i].w, &cross);
         Vector_Add(&z, &cross, &z);
-
     }
 
     //Calculamos los coeficientes
