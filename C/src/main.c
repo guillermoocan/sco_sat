@@ -174,10 +174,10 @@ int main(void)
         // printf("|B|: %7.3f\n", mag.field_mag);
 
         printf("%.6f %.6f %.6f %.6f %.6f %.6f %.6f %.6f %.6f %.6f %.6f %.6f %.6f %.6f\n",
-        sco.q_est.q[0],
-        sco.q_est.q[1],
-        sco.q_est.q[2],
-        sco.q_est.q[3],
+        sco.q_quest.q[0],
+        sco.q_quest.q[1],
+        sco.q_quest.q[2],
+        sco.q_quest.q[3],
         sco.q_triad.q[0],
         sco.q_triad.q[1],
         sco.q_triad.q[2],
