@@ -120,7 +120,7 @@ int main(void)
 
     printf("MPU6050 detectado\n");
 
-    if (QMC5883L_Init(&mag, "/dev/i2c-1", QMC5883L_ADDRESS, QMC5883L_MODE_CONTINUOUS, QMC5883L_ODR_200HZ, QMC5883L_FULL_SCALE_8G, QMC5883L_OVERSAMPLE_512))
+    if (QMC5883L_Init(&mag, "/dev/i2c-1", QMC5883L_ADDRESS, QMC5883L_MODE_CONTINUOUS, QMC5883L_ODR_200HZ, QMC5883L_FULL_SCALE_2G, QMC5883L_OVERSAMPLE_512))
     {
         printf("QMC5883L no detectado\n");
         return -1;
@@ -174,10 +174,10 @@ int main(void)
         // printf("|B|: %7.3f\n", mag.field_mag);
 
         printf("%.6f %.6f %.6f %.6f %.6f %.6f %.6f %.6f %.6f %.6f %.6f %.6f %.6f %.6f\n",
-        sco.q_triad.q[0],
-        sco.q_triad.q[1],
-        sco.q_triad.q[2],
-        sco.q_triad.q[3],
+        sco.q_quest.q[0],
+        sco.q_quest.q[1],
+        sco.q_quest.q[2],
+        sco.q_quest.q[3],
         sco.q_est.q[0],
         sco.q_est.q[1],
         sco.q_est.q[2],
