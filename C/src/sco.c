@@ -121,6 +121,19 @@ SCO_Flag SCO_Task_Estimation(SCO * sco, float * obs_0_r,float * obs_0_b,float * 
 	Vector_Scale(&sco->rate, DEG2RAD, &sco->rate);
     Vector_Adjustment(&sco->rate);
 
+    printf("\n========== SCO OBSERVATIONS ==========\n");
+
+    printf("obs[0].r = [% .8f, % .8f, % .8f]\n", sco->set.obs[0].r.d[0], sco->set.obs[0].r.d[1], sco->set.obs[0].r.d[2]);
+    printf("obs[0].b = [% .8f, % .8f, % .8f]\n", sco->set.obs[0].b.d[0], sco->set.obs[0].b.d[1], sco->set.obs[0].b.d[2]);
+
+    printf("obs[1].r = [% .8f, % .8f, % .8f]\n", sco->set.obs[1].r.d[0], sco->set.obs[1].r.d[1], sco->set.obs[1].r.d[2]);
+    printf("obs[1].b = [% .8f, % .8f, % .8f]\n", sco->set.obs[1].b.d[0], sco->set.obs[1].b.d[1], sco->set.obs[1].b.d[2]);
+
+    printf("rate = [% .8f, % .8f, % .8f] rad/s\n", sco->rate.d[0], sco->rate.d[1], sco->rate.d[2]);
+
+    printf("===================================\n");
+
+
     if(sco->enable & SCO_ENABLE_SMEKF){
 
 		if(SCO_SMEKF(sco,dt))
