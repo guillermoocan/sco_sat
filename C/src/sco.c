@@ -95,7 +95,7 @@ SCO_Flag SCO_Init(SCO *sco)
     sco->Rg = 1.0e-3f;
 
 
-    sco->enable= SCO_ENABLE_QUEST | SCO_ENABLE_TRIAD  | SCO_ENABLE_SMEKF ;
+    sco->enable= SCO_ENABLE_QUEST  | SCO_ENABLE_SMEKF ; //| SCO_ENABLE_TRIAD 
 
     return SCO_ERROR_NONE;
 
