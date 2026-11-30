@@ -74,15 +74,26 @@ SCO_Flag SCO_Init(SCO *sco)
 	Vector_Zero(&sco->set.obs[0].b);
 	Vector_Zero(&sco->set.obs[1].b);
 
-	sco->set.obs[0].w = 0.5f;
-	sco->set.obs[1].w = 0.5f;
+	// sco->set.obs[0].w = 0.5f;
+	// sco->set.obs[1].w = 0.5f;
+
+	// sco->set.obs[0].R = 5e-6f;
+	// sco->set.obs[1].R = 1e-5f;
+
+    // sco->Qw = 1.0e-2f;
+    // sco->Qb = 1.0e-4f;
+    // sco->Rg = 1.0e-3f;
+
+    sco->set.obs[0].w = 0.8f;
+	sco->set.obs[1].w = 0.2f;
 
 	sco->set.obs[0].R = 5e-6f;
 	sco->set.obs[1].R = 1e-5f;
 
-    sco->Qw = 1.0e-2f;
+    sco->Qw = 1.0e-4f;
     sco->Qb = 1.0e-4f;
     sco->Rg = 1.0e-3f;
+
 
     sco->enable= SCO_ENABLE_QUEST | SCO_ENABLE_TRIAD  | SCO_ENABLE_SMEKF ;
 
