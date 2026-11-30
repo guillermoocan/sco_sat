@@ -167,11 +167,11 @@ SCO_Flag SCO_Task_Initialization(SCO * sco,float * obs_0_r,float * obs_0_b,float
 
 	Vector_Copy(&sco->rate,&sco->w_est);
 
-	if (SCO_TRIAD(sco))
-		return SCO_ERROR_TRIAD;
+	if (SCO_QUEST(sco))
+		return SCO_ERROR_QUEST;
 
-	Quaternion_Copy(&sco->q_triad,&sco->q_est);
-	Quaternion_Copy(&sco->q_triad,&sco->q_quest);
+	Quaternion_Copy(&sco->q_quest,&sco->q_est);
+	Quaternion_Copy(&sco->q_quest,&sco->q_triad);
 
 	return SCO_ERROR_NONE;
 
