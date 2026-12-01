@@ -214,7 +214,7 @@ int main(void)
     }
 
 
-    
+
     printf("MPU6050 detectado\n");
 
     if (QMC5883L_Init(&mag, "/dev/i2c-1", QMC5883L_ADDRESS, QMC5883L_MODE_CONTINUOUS, QMC5883L_ODR_200HZ, QMC5883L_FULL_SCALE_8G, QMC5883L_OVERSAMPLE_512))
@@ -225,7 +225,7 @@ int main(void)
 
     printf("QMC5883L detectado\n");
 
-    QMC5883L_Calibrate(&mag, "../data/calibration.csv", 2000, 10000);
+    QMC5883L_Calibrate(&mag, "../data/calibration.csv", 20, 10000);
     if(system("python3 ../data/calibration_python.py ../data/calibration.csv")) 
     { 
         printf("Error ejecutando calibracion_python.py\n"); 
